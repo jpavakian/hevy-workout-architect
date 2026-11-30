@@ -11,14 +11,14 @@ Hevy Workout Architect is a reusable ChatGPT skill/instruction workflow for taki
 
 - Reviews every supplied screenshot for exercise order and continuation across images.
 - Tracks **each individual set** (reps, ranges, durations, normal/warm-up/failure/AMRAP/drop/double-drop) rather than flattening mixed set prescriptions.
-- Retains supersets, rounds and screenshot-stated rest intervals.
+- Retains supersets, rounds and screenshot-stated rest intervals; group rest is assigned only to the last member unless explicit intra-group rest is prescribed.
 - Matches exercises against the Hevy catalog when access is available, and shows all replacements with their limitations.
-- Adds **notes only where meaningful**: special instructions, substitutions or unsupported representations.
+- Adds **self-contained notes on every exercise**: original prescription, original name when different, substitution details, group partners, prescribed rest and special instructions.
 - **Only suggests weights on explicit request**, using accessible actual Hevy history if available; no invented historical loads.
-- For unsupported special-set structures, uses the closest supported native Hevy representation, documents the instructions in notes and calls out any loss of fidelity.
+- Encodes double drops as two native drop-set entries where supported; preserves unspecified targets as blank. For unsupported structures or timed targets on rep-based templates, documents the limitation and workaround.
 - Displays a complete preview and **requires explicit approval before any Hevy write**.
 - By default saves a **new routine copy**, not an overwrite, after approval.
-- Follows a series naming convention such as `M5 - D2 Back`, only when the source or user confirms that name.
+- Follows a series naming convention such as `M2 - D2 Back`, with the current series explicitly confirmed rather than inherited from older workouts.
 
 ## Example workflow
 
@@ -34,11 +34,11 @@ For an entirely fabricated illustration of the expected output, see [examples/sy
 
 ### As a ChatGPT skill (if supported)
 
-Download the ZIP asset from the latest GitHub Release. It contains `SKILL.md` at the archive root. In your ChatGPT skill-management interface, choose the available create/import/upload flow, review the instructions, and install. The precise controls and skill support may vary by account and product version.
+Download the matching versioned ZIP asset if published, or use the current `SKILL.md` from the main branch. A skill ZIP should contain `SKILL.md` at the archive root. In your ChatGPT skill-management interface, choose the available create/import/upload flow, review the instructions, and install. The precise controls and skill support may vary by account and product version.
 
 ### As Project instructions
 
-If your ChatGPT setup does not support importing skills, paste the contents of [`SKILL.md`](SKILL.md) into your Hevy-focused project's instructions (respecting any size limit), or attach it as a project reference and explicitly instruct ChatGPT to follow it.
+If your ChatGPT setup does not support importing skills, paste the contents of [`SKILL.md`](SKILL.md) into your Hevy-focused project's instructions (respecting any size limit), or attach it as a project reference and explicitly instruct ChatGPT to follow it. Keep GitHub as the master, fetch the latest version before each new screenshot task when access is available, and keep any project fallback copy synchronized manually. A link alone does not synchronize files. Report the version actually used in every preview.
 
 ### Without installation
 
@@ -81,4 +81,4 @@ Hevy and ChatGPT are trademarks of their respective owners. This independent pro
 
 ## Releases and changes
 
-Version `v1.0.0` is documented in [CHANGELOG.md](CHANGELOG.md). Publish changes via pull requests and document meaningful modifications there. Use a new versioned ZIP for each release so users can reinstall or update the skill intentionally.
+Version `v1.1.0` is documented in [CHANGELOG.md](CHANGELOG.md). Publish changes via pull requests and document meaningful modifications there. Use a new versioned ZIP for each release so users can reinstall or update the skill intentionally.
